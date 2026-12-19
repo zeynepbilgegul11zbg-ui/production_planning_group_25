@@ -18,6 +18,23 @@ source("R/linear_programming.R", local = TRUE)
 source("R/transportation_model.R", local = TRUE)
 source("R/disaggregation.R", local = TRUE)
 
+# Assignment 4 - Facility Layout & Location
+source("R/facility_helpers.R", local = TRUE)
+source("R/from_to_chart.R", local = TRUE)
+source("R/assignment_model.R", local = TRUE)
+source("R/pairwise_exchange.R", local = TRUE)
+source("R/factor_rating.R", local = TRUE)
+source("R/load_distance.R", local = TRUE)
+source("R/single_facility.R", local = TRUE)
+
+# Assignment 5 - Inventory Planning
+source("R/inventory_helpers.R", local = TRUE)
+source("R/abc_analysis.R", local = TRUE)
+source("R/eoq.R", local = TRUE)
+source("R/epq.R", local = TRUE)
+source("R/quantity_discount.R", local = TRUE)
+source("R/newsvendor.R", local = TRUE)
+
 ui <- navbarPage(
   "Production Planning",
   
@@ -100,6 +117,73 @@ ui <- navbarPage(
       "Disaggregation",
       disaggregation_ui("disaggregation")
     )
+  ),
+
+  navbarMenu(
+    "Facility Layout",
+
+    tabPanel(
+      "From-To Chart",
+      from_to_chart_ui("from_to_chart")
+    ),
+
+    tabPanel(
+      "Assignment Model",
+      assignment_model_ui("assignment_model")
+    ),
+
+    tabPanel(
+      "Pairwise Exchange (CRAFT)",
+      pairwise_exchange_ui("pairwise_exchange")
+    )
+  ),
+
+  navbarMenu(
+    "Facility Location",
+
+    tabPanel(
+      "Factor Rating & Break-Even",
+      factor_rating_ui("factor_rating")
+    ),
+
+    tabPanel(
+      "Load-Distance & Center of Gravity",
+      load_distance_ui("load_distance")
+    ),
+
+    tabPanel(
+      "Single New Facility",
+      single_facility_ui("single_facility")
+    )
+  ),
+
+  navbarMenu(
+    "Inventory Planning",
+
+    tabPanel(
+      "ABC Analysis",
+      abc_analysis_ui("abc_analysis")
+    ),
+
+    tabPanel(
+      "EOQ & Reorder Point",
+      eoq_ui("eoq")
+    ),
+
+    tabPanel(
+      "Production Lot Size (EPQ)",
+      epq_ui("epq")
+    ),
+
+    tabPanel(
+      "Quantity Discount",
+      quantity_discount_ui("quantity_discount")
+    ),
+
+    tabPanel(
+      "Newsvendor",
+      newsvendor_ui("newsvendor")
+    )
   )
 )
 
@@ -120,6 +204,21 @@ server <- function(input, output, session) {
   linear_programming_server("linear_programming")
   transportation_model_server("transportation_model")
   disaggregation_server("disaggregation")
+
+  # Assignment 4
+  from_to_chart_server("from_to_chart")
+  assignment_model_server("assignment_model")
+  pairwise_exchange_server("pairwise_exchange")
+  factor_rating_server("factor_rating")
+  load_distance_server("load_distance")
+  single_facility_server("single_facility")
+
+  # Assignment 5
+  abc_analysis_server("abc_analysis")
+  eoq_server("eoq")
+  epq_server("epq")
+  quantity_discount_server("quantity_discount")
+  newsvendor_server("newsvendor")
   
 }
 
